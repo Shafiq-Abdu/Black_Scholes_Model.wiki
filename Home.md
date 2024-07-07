@@ -82,11 +82,12 @@ put_price = put_option_price(S, X, T, r, sigma)
 
 print(f"Call Option Price: {call_price}")
 print(f"Put Option Price: {put_price}")
+```
 
 ### Dirty your hands with live market data
 
-'''python 
-import finance as yf #install and import
+```python
+import yfinance as yf #install and import
 def fetch_stock_price(symbol):
     stock = yf.Ticker(symbol)
     current_price = stock.history(period='1d')['Close'].iloc[0]
@@ -104,3 +105,64 @@ def data(symbol):
   sigma = fetch_historical_volatility(symbol)
   print(f"Current stock price of {symbol}: {S}")
   print(f"Historical volatility of {symbol}: {sigma}")
+```
+Output data for few famous stocks ( Apple, Nifty50 India) _dated Jul 7,2024
+```
+data('AAPL')
+Current stock price of AAPL: 226.33999633789062
+Historical volatility of AAPL: 0.22163700750132392
+
+data('NSEI')
+Current stock price of ^NSEI: 24323.849609375
+Historical volatility of ^NSEI: 0.1284186644775565
+```
+#Option pricing
+Define Symbol, Strike_price , Time period (in days/365) , Rate of interest(r), say 0.05%.
+
+```python
+def option_price(symbol,X,T,r):
+  S = fetch_stock_price(symbol)
+  sigma = fetch_historical_volatility(symbol)
+  # X = S  # Example strike price
+  # T = 30/365  # Time to maturity (30 days)
+  # r = 0.05  # Risk-free interest rate (5%)
+  call_price = call_option_price(S, X, T, r, sigma)# Calculate option prices
+  put_price = put_option_price(S, X, T, r, sigma)
+  print(f"Call Option Price: {call_price}")
+  print(f"Put Option Price: {put_price}")
+```
+Example: Symbol-Apple , Strike price = Spot price + 20 , Time to maturity - 30 days and Risk free interest -5%
+##Note:
+By Put Call parity for European options, Put and Call are defined on same strike price.
+
+```python
+data('AAPL')
+```
+```
+Current stock price of AAPL: 226.33999633789062
+Historical volatility of AAPL: 0.22163703664558812
+```
+Fix strike price(X) depending on Current Price .
+```python
+option_price('AAPL',227.00,30/365,0.05)
+```
+```
+Call Option Price: 5.869668180158641
+Put Option Price: 5.598709376742391
+```
+```python
+data('^NSEI')
+```
+```
+Current stock price of ^NSEI: 24323.849609375
+Historical volatility of ^NSEI: 0.1284186644775565
+```
+Fix strike price(X) depending on Current Price .
+```python
+option_price('^NSEI',24320,7/365,0.05)
+```
+```
+Call Option Price: 186.39417165326267
+Put Option Price: 159.23519184468205
+```
+[Google Collab link](https://colab.research.google.com/drive/191v0UoxHzf8KOirlcMlprgq9gZW9LDcK?usp=sharing)
