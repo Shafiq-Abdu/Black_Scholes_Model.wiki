@@ -7,27 +7,37 @@ The Black-Scholes model is a mathematical model for pricing European options and
 ### Call Option
 The price of a European call option is given by the formula:
 
-\[ C = S_0 N(d_1) - X e^{-rT} N(d_2) \]
+$$
+C = S_0 N(d_1) - X e^{-rT} N(d_2)
+$$
+
 
 ### Put Option
 The price of a European put option is given by the formula:
 
-\[ P = X e^{-rT} N(-d_2) - S_0 N(-d_1) \]
+$$
+P = X e^{-rT} N(-d_2) - S_0 N(-d_1) \]
+$$
 
 ### Where:
-- \( S_0 \): Current stock price
-- \( X \): Strike price
-- \( r \): Risk-free interest rate
-- \( T \): Time to maturity (in years)
-- \( \sigma \): Volatility of the stock
-- \( N(\cdot) \): Cumulative distribution function of the standard normal distribution
+- $S_0$: Current stock price
+- $X$: Strike price
+- $r$: Risk-free interest rate
+- $T$: Time to maturity (in years)
+- $\sigma$: Volatility of the stock
+- $N(\cdot)$: Cumulative distribution function of the standard normal distribution
 
 ### Intermediate Calculations:
-- \( d_1 \) and \( d_2 \) are calculated as follows:
+- $d_1$ and $d_2$ are calculated as follows:
 
-  \[ d_1 = \frac{\ln(S_0 / X) + (r + \sigma^2 / 2)T}{\sigma \sqrt{T}} \]
+  $$
+  d_1 = \frac{\ln(S_0 / X) + (r + \sigma^2 / 2)T}{\sigma \sqrt{T}}
+  $$
 
-  \[ d_2 = d_1 - \sigma \sqrt{T} \]
+  $$
+  d_2 = d_1 - \sigma \sqrt{T}
+  $$
+
 
 ### Assumptions of the Black-Scholes Model:
 1. The stock price follows a geometric Brownian motion with constant drift and volatility.
