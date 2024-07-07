@@ -30,13 +30,13 @@ $$
 ### Intermediate Calculations:
 - $d_1$ and $d_2$ are calculated as follows:
 
-  $$
-  d_1 = \frac{\ln(S_0 / X) + (r + \sigma^2 / 2)T}{\sigma \sqrt{T}}
-  $$
+ $$
+ d_1 = \frac{\ln(S_0 / X) + (r + \sigma^2 / 2)T}{\sigma \sqrt{T}}
+ $$
 
-  $$
-  d_2 = d_1 - \sigma \sqrt{T}
-  $$
+ $$
+ d_2 = d_1 - \sigma \sqrt{T}
+ $$
 
 
 ### Assumptions of the Black-Scholes Model:
