@@ -19,7 +19,7 @@ $$
 P = X e^{-rT} N(-d_2) - S_0 N(-d_1) \]
 $$
 
-## Where:
+ Where:
 - $S_0$: Current stock price
 - $X$: Strike price
 - $r$: Risk-free interest rate
